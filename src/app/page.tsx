@@ -1,0 +1,462 @@
+"use client";
+
+import React, { useState, useEffect } from "react";
+import Image from "next/image";
+import { motion, Variants } from "framer-motion";
+import { 
+  Menu, X, ChevronRight, Activity, 
+  Factory, Stethoscope, Building2, Zap, Cog, CheckCircle2 
+} from "lucide-react";
+import { Button } from "@/components/ui/Button";
+import { Section } from "@/components/layout/Section";
+import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
+
+export default function LandingPage() {
+  const [isScrolled, setIsScrolled] = useState(false);
+  const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      setIsScrolled(window.scrollY > 10);
+    };
+    window.addEventListener("scroll", handleScroll);
+    return () => window.removeEventListener("scroll", handleScroll);
+  }, []);
+
+  const fadeInUp: Variants = {
+    hidden: { opacity: 0, y: 40 },
+    visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" } }
+  };
+
+  const staggerContainer: Variants = {
+    hidden: { opacity: 0 },
+    visible: {
+      opacity: 1,
+      transition: { staggerChildren: 0.2 }
+    }
+  };
+
+  return (
+    <div className="flex flex-col min-h-screen">
+      {/* 1. Cabeçalho (Header / Navbar) */}
+      <header
+        className={`fixed top-0 w-full z-50 transition-all duration-300 ${
+          isScrolled 
+            ? "bg-white/90 backdrop-blur-md shadow-sm py-3" 
+            : "bg-transparent py-5"
+        }`}
+      >
+        <div className="container mx-auto px-4 md:px-8 max-w-7xl flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            {/* Logotipo Estilizado CG */}
+            <div className="flex items-center justify-center w-10 h-10 rounded-sm bg-[var(--color-primary)] text-white font-bold text-xl tracking-tighter">
+              CG
+            </div>
+            <span className={`font-semibold text-lg hidden sm:block ${isScrolled ? "text-[var(--color-dark)]" : "text-white"}`}>
+              Campello Guimarães
+            </span>
+          </div>
+
+          {/* Desktop Nav */}
+          <nav className="hidden lg:flex items-center gap-8">
+            {["Quem Somos", "Tecnologia", "Áreas de Atuação", "Clientes"].map((item) => (
+              <a 
+                key={item} 
+                href={`#${item.toLowerCase().replaceAll(" ", "-")}`}
+                className={`text-sm font-medium transition-colors hover:text-[var(--color-primary)] ${
+                  isScrolled ? "text-[var(--color-steel)]" : "text-white/90"
+                }`}
+              >
+                {item}
+              </a>
+            ))}
+          </nav>
+
+          <div className="hidden lg:block">
+            <Button className={isScrolled ? "" : "shadow-lg shadow-black/20"}>
+              Fale com um Especialista
+            </Button>
+          </div>
+
+          {/* Mobile Toggle */}
+          <button 
+            className="lg:hidden p-2"
+            onClick={() => setIsMobileMenuOpen(!isMobileMenuOpen)}
+          >
+            {isMobileMenuOpen ? (
+              <X className={isScrolled ? "text-[var(--color-dark)]" : "text-white"} />
+            ) : (
+              <Menu className={isScrolled ? "text-[var(--color-dark)]" : "text-white"} />
+            )}
+          </button>
+        </div>
+
+        {/* Mobile Menu */}
+        {isMobileMenuOpen && (
+          <div className="lg:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t flex flex-col p-4">
+            {["Quem Somos", "Tecnologia", "Áreas de Atuação", "Clientes"].map((item) => (
+              <a 
+                key={item} 
+                href={`#${item.toLowerCase().replaceAll(" ", "-")}`}
+                className="py-3 text-[var(--color-dark)] font-medium border-b border-gray-100"
+                onClick={() => setIsMobileMenuOpen(false)}
+              >
+                {item}
+              </a>
+            ))}
+            <Button className="mt-4 w-full">Entre em Contato</Button>
+          </div>
+        )}
+      </header>
+
+      {/* 2. Destaque Inicial (Hero Section) */}
+      <section className="relative min-h-screen flex items-center pt-20 bg-[var(--color-dark)] overflow-hidden">
+        {/* Background Image with Ken Burns effect simulation via CSS scale */}
+        <div className="absolute inset-0 z-0">
+          <Image 
+            src="/hero_bg.png" 
+            alt="Dutos de Ar Condicionado Industriais"
+            fill
+            className="object-cover opacity-30 animate-[pulse_10s_ease-in-out_infinite]"
+            priority
+          />
+          <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-dark)] via-[var(--color-dark)]/80 to-transparent"></div>
+        </div>
+
+        <div className="container relative z-10 mx-auto px-4 md:px-8 max-w-7xl">
+          <motion.div 
+            className="max-w-3xl"
+            initial="hidden"
+            animate="visible"
+            variants={staggerContainer}
+          >
+            <motion.h1 
+              variants={fadeInUp}
+              className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6"
+            >
+              Dobre o volume de leads do seu negócio escalando... <br/>
+              <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary)] to-orange-300">
+                A excelência em climatização.
+              </span>
+            </motion.h1>
+            <motion.p 
+              variants={fadeInUp}
+              className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed"
+            >
+              Estratégia invisível de agitação de mercado. Fabricação e montagem de dutos e acessórios para ar condicionado, ventilação e exaustão mecânica com precisão e tecnologia.
+            </motion.p>
+            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
+              <Button size="lg" className="shadow-[0_0_20px_rgba(232,93,4,0.4)]">
+                Solicitar Orçamento
+              </Button>
+              <Button size="lg" variant="outline">
+                Conheça Nossas Obras
+              </Button>
+            </motion.div>
+          </motion.div>
+        </div>
+      </section>
+
+      {/* 3. Seção: Quem Somos */}
+      <Section id="quem-somos" variant="default">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+          >
+            <h2 className="text-3xl md:text-4xl font-bold text-[var(--color-dark)] mb-6">Quem Somos</h2>
+            <div className="w-20 h-1.5 bg-[var(--color-primary)] mb-8"></div>
+            <p className="text-lg text-[var(--color-steel)] mb-8 leading-relaxed">
+              Com mais de 15 anos no mercado, a Campello Guimarães destaca-se como referência na engenharia e serviços de climatização. Nossa equipe técnica in loco garante que cada projeto atinja a excelência, combinando experiência profunda com inovação constante.
+            </p>
+            
+            <ul className="space-y-4">
+              {[
+                "Fabricação avançada de dutos e acessórios.",
+                "Montagem especializada de ar condicionado.",
+                "Sistemas completos de ventilação mecânica.",
+                "Projetos de exaustão sob medida para alta performance."
+              ].map((item) => (
+                <li key={item} className="flex items-start gap-3">
+                  <CheckCircle2 className="w-6 h-6 text-[var(--color-primary)] flex-shrink-0 mt-0.5" />
+                  <span className="text-[var(--color-steel)] font-medium">{item}</span>
+                </li>
+              ))}
+            </ul>
+          </motion.div>
+
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+            className="relative"
+          >
+            <div className="aspect-[4/3] rounded-2xl overflow-hidden relative shadow-2xl">
+              <Image 
+                src="/about_us.png" 
+                alt="Nossa infraestrutura e equipe"
+                fill
+                className="object-cover hover:scale-105 transition-transform duration-700"
+              />
+            </div>
+            {/* Decoração Flutuante */}
+            <div className="absolute -bottom-6 -left-6 bg-white p-6 rounded-xl shadow-xl animate-bounce">
+              <div className="text-4xl font-bold text-[var(--color-primary)]">+15</div>
+              <div className="text-sm font-medium text-[var(--color-steel)]">Anos de Experiência</div>
+            </div>
+          </motion.div>
+        </div>
+      </Section>
+
+      {/* 4. Seção: Tecnologia de Corte (Destaque de Valor) */}
+      <Section id="tecnologia" variant="dark" className="relative">
+        <div className="text-center mb-16 relative z-10">
+          <motion.h2 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="text-3xl md:text-5xl font-bold mb-4"
+          >
+            Tecnologia de Corte a Plasma
+          </motion.h2>
+          <motion.p 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="text-gray-400 max-w-2xl mx-auto text-lg"
+          >
+            Automatização que revoluciona o processo construtivo da sua rede de dutos.
+          </motion.p>
+        </div>
+
+        {/* Media / Video Placeholder */}
+        <motion.div 
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={fadeInUp}
+          className="relative w-full max-w-5xl mx-auto aspect-video rounded-2xl overflow-hidden mb-20 shadow-2xl border border-white/10"
+        >
+          <Image 
+            src="/tech_plasma.png" 
+            alt="Máquina de Corte a Plasma Automatizada"
+            fill
+            className="object-cover"
+          />
+          <div className="absolute inset-0 bg-[var(--color-primary)]/10 mix-blend-overlay"></div>
+          {/* Faux Play Button */}
+          <div className="absolute inset-0 flex items-center justify-center">
+            <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center cursor-pointer hover:bg-white/30 transition-colors">
+              <div className="w-0 h-0 border-t-[12px] border-t-transparent border-l-[20px] border-l-white border-b-[12px] border-b-transparent ml-2"></div>
+            </div>
+          </div>
+        </motion.div>
+
+        <motion.div 
+          className="grid md:grid-cols-3 gap-8 relative z-10"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={staggerContainer}
+        >
+          {[
+            { icon: <Zap className="w-8 h-8"/>, title: "Alta Produtividade", desc: "Aumento significativo da produtividade na obra com cortes rápidos e perfeitos." },
+            { icon: <Cog className="w-8 h-8"/>, title: "Aproveitamento Máximo", desc: "Software inteligente que garante o aproveitamento extremo da matéria-prima." },
+            { icon: <Activity className="w-8 h-8"/>, title: "Economia de até 20%", desc: "Redução drástica de custos na fabricação e montagem de toda a rede de dutos." }
+          ].map((card) => (
+            <motion.div key={card.title} variants={fadeInUp} className="group">
+              <Card className="bg-white/5 border-white/10 backdrop-blur-sm text-white h-full hover:bg-white/10 transition-all duration-300">
+                <CardHeader>
+                  <div className="w-16 h-16 rounded-xl bg-[var(--color-primary)]/20 flex items-center justify-center mb-4 text-[var(--color-primary)] group-hover:scale-110 transition-transform">
+                    {card.icon}
+                  </div>
+                  <CardTitle className="text-white text-xl">{card.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-gray-400">
+                  <p>{card.desc}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </motion.div>
+      </Section>
+
+      {/* 5. Seção: Áreas de Atuação */}
+      <Section id="areas-de-atuacao" variant="stripes">
+        <div className="text-center mb-16">
+          <motion.h2 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="text-3xl md:text-5xl font-bold text-[var(--color-dark)]"
+          >
+            Áreas de Atuação
+          </motion.h2>
+          <div className="w-20 h-1.5 bg-[var(--color-primary)] mx-auto mt-6"></div>
+        </div>
+
+        <motion.div 
+          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={staggerContainer}
+        >
+          {[
+            { title: "Hospitais", icon: <Stethoscope className="w-8 h-8" />, desc: "Garantia da qualidade do ar, controle rígido de pressão, temperatura e umidade relativa." },
+            { title: "Indústrias", icon: <Factory className="w-8 h-8" />, desc: "Atendimento técnico minucioso às necessidades específicas do processo produtivo." },
+            { title: "Laboratórios", icon: <Activity className="w-8 h-8" />, desc: "Estruturação de salas limpas, ambientes controlados e prevenção de contaminação." },
+            { title: "Hotéis", icon: <Building2 className="w-8 h-8" />, desc: "Soluções inteligentes ligadas ao conforto termoacústico e características do empreendimento." }
+          ].map((area) => (
+            <motion.div 
+              key={area.title} 
+              variants={fadeInUp} 
+              className="h-full"
+              whileHover={{ y: -10 }}
+            >
+              <Card className="h-full hover:border-[var(--color-primary)]/50 transition-colors duration-300">
+                <CardHeader className="text-center pb-2">
+                  <div className="mx-auto w-16 h-16 rounded-full bg-[var(--color-light)] flex items-center justify-center text-[var(--color-primary)] mb-4">
+                    {area.icon}
+                  </div>
+                  <CardTitle className="text-xl">{area.title}</CardTitle>
+                </CardHeader>
+                <CardContent className="text-center">
+                  <p className="text-sm">{area.desc}</p>
+                </CardContent>
+              </Card>
+            </motion.div>
+          ))}
+        </motion.div>
+      </Section>
+
+      {/* 6. Seção: Nossos Clientes (Prova Social) */}
+      <Section id="clientes" variant="default" className="py-16 md:py-20">
+        <div className="text-center mb-12">
+          <motion.h2 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true }}
+            variants={fadeInUp}
+            className="text-2xl md:text-3xl font-bold text-[var(--color-dark)]"
+          >
+            Alguns de Nossos Clientes
+          </motion.h2>
+        </div>
+        
+        <motion.div 
+          className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70"
+          initial="hidden"
+          whileInView="visible"
+          viewport={{ once: true }}
+          variants={staggerContainer}
+        >
+          {[
+            "Custódio Soluções", "Lafem Engenharia", "IBF", 
+            "FCC", "Trini Engenharia", "CAM Engenharia", "Grupo Assim Saúde"
+          ].map((cliente) => (
+            <motion.div 
+              key={cliente} 
+              variants={fadeInUp}
+              className="font-bold text-xl md:text-2xl text-[var(--color-steel)] grayscale hover:grayscale-0 hover:text-[var(--color-primary)] transition-all duration-300 cursor-default"
+            >
+              {cliente}
+            </motion.div>
+          ))}
+        </motion.div>
+      </Section>
+
+      {/* 7. Rodapé (Footer) e Formulário de Contato */}
+      <footer id="contato" className="bg-[var(--color-dark)] text-white relative">
+        <div className="container mx-auto px-4 md:px-8 max-w-7xl py-16 md:py-24">
+          <div className="grid lg:grid-cols-2 gap-16">
+            
+            {/* Coluna Esquerda: Formulário */}
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+            >
+              <h2 className="text-3xl font-bold mb-8">Entre em Contato</h2>
+              <form 
+                className="space-y-4"
+                onSubmit={(e) => {
+                  e.preventDefault();
+                  alert("Mensagem enviada com sucesso!");
+                }}
+              >
+                <div className="grid grid-cols-2 gap-4">
+                  <input type="text" placeholder="Nome Completo" className="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-[var(--color-primary)] transition-colors" required />
+                  <input type="email" placeholder="E-mail Profissional" className="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-[var(--color-primary)] transition-colors" required />
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <input type="text" placeholder="Empresa" className="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-[var(--color-primary)] transition-colors" />
+                  <input type="tel" placeholder="Telefone" className="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-[var(--color-primary)] transition-colors" required />
+                </div>
+                <textarea placeholder="Como podemos ajudar no seu projeto?" rows={4} className="w-full bg-white/5 border border-white/10 rounded-md px-4 py-3 text-white focus:outline-none focus:border-[var(--color-primary)] transition-colors resize-none" required></textarea>
+                <Button type="submit" size="lg" className="w-full sm:w-auto">
+                  Enviar Mensagem
+                </Button>
+              </form>
+            </motion.div>
+
+            {/* Coluna Direita: Info */}
+            <motion.div 
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true }}
+              variants={fadeInUp}
+              className="flex flex-col justify-center"
+            >
+              <div className="flex items-center gap-3 mb-6">
+                <div className="flex items-center justify-center w-12 h-12 rounded-sm bg-white text-[var(--color-dark)] font-bold text-2xl tracking-tighter">
+                  CG
+                </div>
+                <span className="font-semibold text-2xl">Campello Guimarães</span>
+              </div>
+              
+              <p className="text-gray-400 text-lg mb-8 max-w-md">
+                Especialistas em fabricação e montagem de dutos e acessórios para ar condicionado, ventilação e exaustão mecânica.
+              </p>
+              
+              <div className="space-y-4">
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-primary)]">
+                    <Zap className="w-5 h-5"/>
+                  </div>
+                  <div>
+                    <div className="text-sm text-gray-400">Atendimento Especializado</div>
+                    <div className="text-xl font-medium text-white">21 97167-3546</div>
+                  </div>
+                </div>
+                <div className="flex items-center gap-3">
+                  <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white">
+                    <ChevronRight className="w-5 h-5"/>
+                  </div>
+                  <a href="https://www.campelloguimaraes.com.br" target="_blank" rel="noopener noreferrer" className="text-lg hover:text-[var(--color-primary)] transition-colors">
+                    www.campelloguimaraes.com.br
+                  </a>
+                </div>
+              </div>
+            </motion.div>
+          </div>
+        </div>
+
+        {/* Bottom Bar */}
+        <div className="border-t border-white/10">
+          <div className="container mx-auto px-4 md:px-8 max-w-7xl py-6 flex flex-col md:flex-row items-center justify-between gap-4 text-sm text-gray-500">
+            <p>© {new Date().getFullYear()} Campello Guimarães Engenharia e Serviços. Todos os direitos reservados.</p>
+            <a href="/politicas-de-privacidade" className="hover:text-white transition-colors">Políticas de Privacidade</a>
+          </div>
+        </div>
+      </footer>
+    </div>
+  );
+}
