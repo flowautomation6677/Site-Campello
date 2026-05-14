@@ -81,13 +81,14 @@ export default function LandingPage() {
       >
         <div className="container mx-auto px-4 md:px-8 max-w-7xl flex items-center justify-between">
           <div className="flex items-center gap-2">
-            {/* Logotipo Estilizado CG */}
-            <div className="flex items-center justify-center w-10 h-10 rounded-sm bg-[var(--color-primary)] text-white font-bold text-xl tracking-tighter">
-              CG
+            <div className="relative w-48 h-12">
+              <Image 
+                src="/logo_campello_guimaraes.png" 
+                alt="Campello Guimarães" 
+                fill 
+                className={`object-contain object-left transition-all duration-300 ${!isScrolled ? "brightness-0 invert" : ""}`} 
+              />
             </div>
-            <span className={`font-semibold text-lg hidden sm:block ${isScrolled ? "text-[var(--color-dark)]" : "text-white"}`}>
-              Campello Guimarães
-            </span>
           </div>
 
           {/* Desktop Nav */}
@@ -342,12 +343,12 @@ export default function LandingPage() {
           variants={staggerContainer}
         >
           {[
-            { title: "Hospitais", icon: <Stethoscope className="w-5 h-5" />, desc: "Garantia da qualidade do ar, controle rígido de pressão, temperatura e umidade relativa.", images: ["/areas/hospitais.png", "/about_us.png"] },
-            { title: "Indústrias", icon: <Factory className="w-5 h-5" />, desc: "Atendimento técnico minucioso às necessidades específicas do processo produtivo.", images: ["/areas/industrias.png", "/tech_plasma.png"] },
+            { title: "Hospitais", icon: <Stethoscope className="w-5 h-5" />, desc: "Garantia da qualidade do ar, controle rígido de pressão, temperatura e umidade relativa.", images: ["/areas/hospitais.png", "/areas/hospitais.jpg"] },
+            { title: "Indústrias", icon: <Factory className="w-5 h-5" />, desc: "Atendimento técnico minucioso às necessidades específicas do processo produtivo.", images: ["/areas/industrias.png", "/areas/industrias.jpg"] },
             { title: "Laboratórios", icon: <Activity className="w-5 h-5" />, desc: "Estruturação de salas limpas, ambientes controlados e prevenção de contaminação.", images: ["/areas/laboratorios.png", "/areas/laboratorios_2.png"] },
-            { title: "Hotéis", icon: <Building2 className="w-5 h-5" />, desc: "Soluções inteligentes ligadas ao conforto termoacústico e características do empreendimento.", images: ["/areas/hoteis.png", "/areas/hospitais.png"] },
-            { title: "Edifícios Corporativos", icon: <Briefcase className="w-5 h-5" />, desc: "Climatização eficiente para grandes lajes corporativas, priorizando o conforto e a produtividade.", images: ["/tech_plasma.png", "/areas/industrias.png"] },
-            { title: "Data Centers", icon: <Server className="w-5 h-5" />, desc: "Controle de temperatura de precisão para garantir a máxima disponibilidade e segurança dos servidores.", images: ["/hero_bg.png", "/areas/laboratorios.png"] }
+            { title: "Hotéis", icon: <Building2 className="w-5 h-5" />, desc: "Soluções inteligentes ligadas ao conforto termoacústico e características do empreendimento.", images: ["/areas/hoteis.png", "/areas/hoteis.jpg"] },
+            { title: "Edifícios Corporativos", icon: <Briefcase className="w-5 h-5" />, desc: "Climatização eficiente para grandes lajes corporativas, priorizando o conforto e a produtividade.", images: ["/areas/edificios_corporativos.png", "/areas/edificios_corporativos_2.png"] },
+            { title: "Data Centers", icon: <Server className="w-5 h-5" />, desc: "Controle de temperatura de precisão para garantir a máxima disponibilidade e segurança dos servidores.", images: ["/areas/data_centers.png", "/areas/data_centers_2.png"] }
           ].map((area, idx) => (
             <motion.div 
               key={area.title} 
@@ -384,7 +385,7 @@ export default function LandingPage() {
       </Section>
 
       {/* 6. Seção: Nossos Clientes (Prova Social) */}
-      <Section id="clientes" variant="default" className="py-16 md:py-20">
+      <Section id="clientes" variant="default" className="py-16 md:py-20 overflow-hidden">
         <div className="text-center mb-12">
           <motion.h2 
             initial="hidden"
@@ -397,26 +398,34 @@ export default function LandingPage() {
           </motion.h2>
         </div>
         
-        <motion.div 
-          className="flex flex-wrap justify-center items-center gap-8 md:gap-16 opacity-70"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={staggerContainer}
-        >
-          {[
-            "Custódio Soluções", "Lafem Engenharia", "IBF", 
-            "FCC", "Trini Engenharia", "CAM Engenharia", "Grupo Assim Saúde"
-          ].map((cliente) => (
-            <motion.div 
-              key={cliente} 
-              variants={fadeInUp}
-              className="font-bold text-xl md:text-2xl text-[var(--color-steel)] grayscale hover:grayscale-0 hover:text-[var(--color-primary)] transition-all duration-300 cursor-default"
-            >
-              {cliente}
-            </motion.div>
-          ))}
-        </motion.div>
+        <div className="relative flex overflow-hidden w-full group">
+          <motion.div 
+            className="flex items-center gap-16 whitespace-nowrap min-w-max"
+            animate={{ x: ["0%", "-50%"] }}
+            transition={{
+              duration: 25,
+              ease: "linear",
+              repeat: Infinity,
+            }}
+          >
+            {[...Array(2)].map((_, i) => (
+              <React.Fragment key={i}>
+                {[
+                  { src: "/logos/Grupo Assim.png", alt: "Grupo Assim Saúde" },
+                  { src: "/logos/IBF.png", alt: "IBF" },
+                  { src: "/logos/LOGO_HORIZONTAL-PRETO-Custodio-.png", alt: "Custódio Soluções" },
+                  { src: "/logos/Lafem Engenharia contorno.png", alt: "Lafem Engenharia" },
+                  { src: "/logos/fcc.png", alt: "FCC" },
+                  { src: "/logos/trini engenharia.png", alt: "Trini Engenharia" },
+                ].map((logo, idx) => (
+                  <div key={`${i}-${idx}`} className="relative w-48 h-24 flex-shrink-0 flex items-center justify-center cursor-pointer hover:scale-105 transition-transform duration-300">
+                    <img src={logo.src} alt={logo.alt} className="max-w-full max-h-full object-contain" />
+                  </div>
+                ))}
+              </React.Fragment>
+            ))}
+          </motion.div>
+        </div>
       </Section>
 
       {/* 7. Rodapé (Footer) e Formulário de Contato */}
@@ -463,10 +472,14 @@ export default function LandingPage() {
               className="flex flex-col justify-center"
             >
               <div className="flex items-center gap-3 mb-6">
-                <div className="flex items-center justify-center w-12 h-12 rounded-sm bg-white text-[var(--color-dark)] font-bold text-2xl tracking-tighter">
-                  CG
+                <div className="relative w-56 h-16">
+                  <Image 
+                    src="/logo_campello_guimaraes.png" 
+                    alt="Campello Guimarães" 
+                    fill 
+                    className="object-contain object-left brightness-0 invert" 
+                  />
                 </div>
-                <span className="font-semibold text-2xl">Campello Guimarães</span>
               </div>
               
               <p className="text-gray-400 text-lg mb-8 max-w-md">
