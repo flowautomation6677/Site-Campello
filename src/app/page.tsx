@@ -2,14 +2,47 @@
 
 import React, { useState, useEffect } from "react";
 import Image from "next/image";
-import { motion, Variants } from "framer-motion";
+import { motion, Variants, AnimatePresence } from "framer-motion";
 import { 
   Menu, X, ChevronRight, Activity, 
-  Factory, Stethoscope, Building2, Zap, Cog, CheckCircle2 
+  Factory, Stethoscope, Building2, Zap, Cog, CheckCircle2, Server, Briefcase 
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/layout/Section";
 import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
+
+export function ImageCarousel({ images, alt }: { images: string[], alt: string }) {
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    if (images.length <= 1) return;
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 4000); // Muda a cada 4 segundos
+    return () => clearInterval(interval);
+  }, [images.length]);
+
+  return (
+    <div className="relative w-full h-full overflow-hidden">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={currentIndex}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+          transition={{ duration: 1 }}
+          className="absolute inset-0"
+        >
+          <img
+            src={images[currentIndex]}
+            alt={`${alt} - Slide ${currentIndex + 1}`}
+            className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+          />
+        </motion.div>
+      </AnimatePresence>
+    </div>
+  );
+}
 
 export default function LandingPage() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -130,27 +163,33 @@ export default function LandingPage() {
             animate="visible"
             variants={staggerContainer}
           >
+            <motion.div 
+              variants={fadeInUp} 
+              className="mb-6 inline-block px-4 py-1.5 rounded-full border border-[var(--color-primary)]/30 bg-[var(--color-primary)]/10 text-[var(--color-primary)] font-semibold text-sm md:text-base uppercase tracking-wider"
+            >
+              Fabricação e Montagem de Dutos e Acessórios
+            </motion.div>
             <motion.h1 
               variants={fadeInUp}
               className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6"
             >
-              Dobre o volume de leads do seu negócio escalando... <br/>
+              Soluções de alto desempenho em <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary)] to-orange-300">
-                A excelência em climatização.
+                ar condicionado central para construtoras.
               </span>
             </motion.h1>
             <motion.p 
               variants={fadeInUp}
               className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed"
             >
-              Estratégia invisível de agitação de mercado. Fabricação e montagem de dutos e acessórios para ar condicionado, ventilação e exaustão mecânica com precisão e tecnologia.
+              Equipe altamente treinada para execução de MPU, TDC e dutos em geral. Do corte automatizado à instalação no canteiro de obras, garantimos a qualidade do ar, controle de pressão e até 20% de economia no aço para hospitais, laboratórios e datacenters.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
               <Button size="lg" className="shadow-[0_0_20px_rgba(232,93,4,0.4)]">
-                Solicitar Orçamento
+                Falar com um Especialista
               </Button>
               <Button size="lg" variant="outline">
-                Conheça Nossas Obras
+                Portfólio de Obras
               </Button>
             </motion.div>
           </motion.div>
@@ -249,12 +288,6 @@ export default function LandingPage() {
             className="object-cover"
           />
           <div className="absolute inset-0 bg-[var(--color-primary)]/10 mix-blend-overlay"></div>
-          {/* Faux Play Button */}
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div className="w-20 h-20 bg-white/20 backdrop-blur-sm rounded-full flex items-center justify-center cursor-pointer hover:bg-white/30 transition-colors">
-              <div className="w-0 h-0 border-t-[12px] border-t-transparent border-l-[20px] border-l-white border-b-[12px] border-b-transparent ml-2"></div>
-            </div>
-          </div>
         </motion.div>
 
         <motion.div 
@@ -302,35 +335,49 @@ export default function LandingPage() {
         </div>
 
         <motion.div 
-          className="grid md:grid-cols-2 lg:grid-cols-4 gap-6"
+          className="flex flex-col gap-0 shadow-2xl rounded-lg overflow-hidden"
           initial="hidden"
           whileInView="visible"
           viewport={{ once: true }}
           variants={staggerContainer}
         >
           {[
-            { title: "Hospitais", icon: <Stethoscope className="w-8 h-8" />, desc: "Garantia da qualidade do ar, controle rígido de pressão, temperatura e umidade relativa." },
-            { title: "Indústrias", icon: <Factory className="w-8 h-8" />, desc: "Atendimento técnico minucioso às necessidades específicas do processo produtivo." },
-            { title: "Laboratórios", icon: <Activity className="w-8 h-8" />, desc: "Estruturação de salas limpas, ambientes controlados e prevenção de contaminação." },
-            { title: "Hotéis", icon: <Building2 className="w-8 h-8" />, desc: "Soluções inteligentes ligadas ao conforto termoacústico e características do empreendimento." }
-          ].map((area) => (
+            { title: "Hospitais", icon: <Stethoscope className="w-5 h-5" />, desc: "Garantia da qualidade do ar, controle rígido de pressão, temperatura e umidade relativa.", images: ["/areas/hospitais.png", "/about_us.png"] },
+            { title: "Indústrias", icon: <Factory className="w-5 h-5" />, desc: "Atendimento técnico minucioso às necessidades específicas do processo produtivo.", images: ["/areas/industrias.png", "/tech_plasma.png"] },
+            { title: "Laboratórios", icon: <Activity className="w-5 h-5" />, desc: "Estruturação de salas limpas, ambientes controlados e prevenção de contaminação.", images: ["/areas/laboratorios.png", "/areas/laboratorios_2.png"] },
+            { title: "Hotéis", icon: <Building2 className="w-5 h-5" />, desc: "Soluções inteligentes ligadas ao conforto termoacústico e características do empreendimento.", images: ["/areas/hoteis.png", "/areas/hospitais.png"] },
+            { title: "Edifícios Corporativos", icon: <Briefcase className="w-5 h-5" />, desc: "Climatização eficiente para grandes lajes corporativas, priorizando o conforto e a produtividade.", images: ["/tech_plasma.png", "/areas/industrias.png"] },
+            { title: "Data Centers", icon: <Server className="w-5 h-5" />, desc: "Controle de temperatura de precisão para garantir a máxima disponibilidade e segurança dos servidores.", images: ["/hero_bg.png", "/areas/laboratorios.png"] }
+          ].map((area, idx) => (
             <motion.div 
               key={area.title} 
               variants={fadeInUp} 
-              className="h-full"
-              whileHover={{ y: -10 }}
+              className={`flex flex-col-reverse ${idx % 2 !== 0 ? 'md:flex-row-reverse' : 'md:flex-row'} bg-white group hover:bg-gray-50 transition-colors duration-300`}
             >
-              <Card className="h-full hover:border-[var(--color-primary)]/50 transition-colors duration-300">
-                <CardHeader className="text-center pb-2">
-                  <div className="mx-auto w-16 h-16 rounded-full bg-[var(--color-light)] flex items-center justify-center text-[var(--color-primary)] mb-4">
+              {/* Lado da Imagem */}
+              <div className="relative w-full md:w-1/2 h-64 md:h-[350px] overflow-hidden">
+                <ImageCarousel images={area.images} alt={area.title} />
+                
+                <div className="absolute bottom-0 w-full bg-[var(--color-dark)]/80 backdrop-blur-sm text-white py-3 px-6 flex items-center justify-between opacity-90 group-hover:bg-[var(--color-primary)] transition-colors duration-300 z-10">
+                  <div className="flex items-center gap-2 font-medium tracking-wider text-sm">
                     {area.icon}
+                    <span>PROJETOS EM {area.title.toUpperCase()}</span>
                   </div>
-                  <CardTitle className="text-xl">{area.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-center">
-                  <p className="text-sm">{area.desc}</p>
-                </CardContent>
-              </Card>
+                  <ChevronRight className="w-5 h-5" />
+                </div>
+              </div>
+              
+              {/* Lado do Texto */}
+              <div className="w-full md:w-1/2 flex items-center justify-center p-8 md:p-12 lg:p-16">
+                <div className="max-w-md w-full">
+                  <div className="bg-[var(--color-dark)] text-white px-6 py-4 mb-6 uppercase font-bold text-2xl tracking-wide w-full border-l-4 border-[var(--color-primary)] shadow-md">
+                    {area.title}
+                  </div>
+                  <p className="text-gray-600 text-lg mb-8 leading-relaxed">
+                    {area.desc}
+                  </p>
+                </div>
+              </div>
             </motion.div>
           ))}
         </motion.div>
