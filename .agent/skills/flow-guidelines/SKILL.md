@@ -31,3 +31,4 @@ Para garantir coesão mesmo durante a montagem primária em que as imagens finai
 Independente do cliente, todo projeto deve levantar o questionamento abaixo antes da materialização dos setups (arquivos `.config` ou compilações):
 - Ao iniciar ou formatar o repositório, **o agente DEVE** obrigatoriamente perguntar ao usuário: *"Qual o destino do deploy? (1) HostGator/Estático ou (2) VPS/Dinâmico"*.
 - **SE FOR 1:** Altere o arquivo de configuração raíz do Next.js (como `next.config.ts`) de modo a inserir e exportar estaticamente (`output: "export"`).
+- **Atenção em Deploys Estáticos (HostGator):** Sempre utilize caminhos relativos (ex: `./pasta/imagem.png`) ao invés de caminhos absolutos (ex: `/pasta/imagem.png`) para assets/imagens públicas em componentes manuais. Isso evita erros `404` causados por configurações rígidas de Apache que confundem a raiz da conta com a raiz do domínio.

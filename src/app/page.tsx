@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, Variants, AnimatePresence } from "framer-motion";
 import { 
   Menu, X, ChevronRight, Activity, 
-  Factory, Stethoscope, Building2, Zap, Cog, CheckCircle2, Server, Briefcase 
+  Factory, Stethoscope, Building2, Zap, Cog, CheckCircle2, Server, Briefcase, Plus, Minus
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/layout/Section";
@@ -40,6 +40,113 @@ export function ImageCarousel({ images, alt }: { images: string[], alt: string }
           />
         </motion.div>
       </AnimatePresence>
+    </div>
+  );
+}
+
+export function HeroCarousel() {
+  const images = [
+    { src: "./hero/hero_tecnicos.png", alt: "Técnicos montando dutos de ar condicionado" },
+    { src: "./hero/hero_galpao.png", alt: "Alinhamento de dezenas de metros de dutos em galpão logístico" },
+    { src: "./hero/hero_tecnologia.png", alt: "Máquina de corte a laser automatizada na fábrica" }
+  ];
+  const [currentIndex, setCurrentIndex] = useState(0);
+
+  useEffect(() => {
+    const interval = setInterval(() => {
+      setCurrentIndex((prevIndex) => (prevIndex + 1) % images.length);
+    }, 5000); // Muda a cada 5 segundos
+    return () => clearInterval(interval);
+  }, []);
+
+  return (
+    <div className="absolute inset-0 z-0 overflow-hidden">
+      <AnimatePresence initial={false}>
+        <motion.div
+          key={currentIndex}
+          initial={{ opacity: 0, scale: 1 }}
+          animate={{ opacity: 1, scale: 1.05 }}
+          exit={{ opacity: 0 }}
+          transition={{ 
+            opacity: { duration: 1.5, ease: "easeInOut" },
+            scale: { duration: 5.5, ease: "linear" } 
+          }}
+          className="absolute inset-0"
+        >
+          <img
+            src={images[currentIndex].src}
+            alt={images[currentIndex].alt}
+            className="w-full h-full object-cover"
+          />
+        </motion.div>
+      </AnimatePresence>
+      <div className="absolute inset-0 bg-gradient-to-r from-[#1E1E1E] via-[#1E1E1E]/80 to-transparent z-10"></div>
+    </div>
+  );
+}
+
+const accordionData = [
+  {
+    title: "Fabricação Automatizada de Dutos",
+    content: "Esqueça métodos ultrapassados. Utilizamos maquinário automatizado de corte a laser que garante máxima precisão geométrica e uma economia de até 20% no aproveitamento do aço para a sua obra."
+  },
+  {
+    title: "Instalação de Ar Condicionado Central e HVAC",
+    content: "Especialistas na montagem e instalação de sistemas de Água Gelada, Expansão Direta, MPU e TDC. Executamos projetos de grande escala para shoppings, indústrias e galpões logísticos com rigoroso controle de qualidade e cumprimento de prazos."
+  },
+  {
+    title: "Climatização para Ambientes Controlados",
+    content: "Dominamos a complexidade de obras para o setor de saúde e tecnologia. Executamos projetos para hospitais, laboratórios, salas limpas e datacenters, garantindo a qualidade do ar, controle rigoroso de temperatura e diferenciação de pressão."
+  },
+  {
+    title: "Gestão e Acompanhamento In Loco",
+    content: "Não somos apenas fornecedores, somos o braço direito da sua engenharia. Contamos com equipes técnicas altamente especializadas que realizam o acompanhamento in loco da obra, mitigando riscos trabalhistas e operacionais no canteiro."
+  }
+];
+
+export function SolutionsAccordion() {
+  const [openIndex, setOpenIndex] = useState<number | null>(0);
+
+  return (
+    <div className="w-full flex flex-col gap-3 mt-8">
+      {accordionData.map((item, index) => {
+        const isOpen = openIndex === index;
+        return (
+          <div key={index} className="border border-gray-200 rounded-lg overflow-hidden bg-white shadow-sm hover:shadow-md transition-shadow">
+            <button
+              onClick={() => setOpenIndex(isOpen ? null : index)}
+              className="w-full flex items-center justify-between p-5 md:p-6 text-left focus:outline-none group"
+            >
+              <span className={`font-bold text-lg md:text-xl transition-colors ${isOpen ? 'text-[var(--color-primary)]' : 'text-[var(--color-dark)] group-hover:text-[var(--color-primary)]'}`}>
+                {item.title}
+              </span>
+              <motion.div
+                initial={false}
+                animate={{ rotate: isOpen ? 180 : 0 }}
+                transition={{ duration: 0.3 }}
+                className={`flex-shrink-0 ml-4 p-1 rounded-full ${isOpen ? 'bg-[var(--color-primary)]/10 text-[var(--color-primary)]' : 'bg-gray-100 text-gray-500 group-hover:bg-[var(--color-primary)]/10 group-hover:text-[var(--color-primary)]'} transition-colors`}
+              >
+                {isOpen ? <Minus className="w-5 h-5" /> : <Plus className="w-5 h-5" />}
+              </motion.div>
+            </button>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.3, ease: "easeInOut" }}
+                  className="overflow-hidden"
+                >
+                  <div className="p-5 md:p-6 pt-0 text-gray-600 text-base md:text-lg leading-relaxed">
+                    {item.content}
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
     </div>
   );
 }
@@ -93,15 +200,20 @@ export default function LandingPage() {
 
           {/* Desktop Nav */}
           <nav className="hidden lg:flex items-center gap-8">
-            {["Quem Somos", "Tecnologia", "Áreas de Atuação", "Clientes"].map((item) => (
+            {[
+              { label: "Quem Somos", href: "#quem-somos" },
+              { label: "Tecnologia", href: "#tecnologia" },
+              { label: "Áreas de Atuação", href: "#areas-de-atuacao" },
+              { label: "Clientes", href: "#clientes" }
+            ].map((item) => (
               <a 
-                key={item} 
-                href={`#${item.toLowerCase().replaceAll(" ", "-")}`}
+                key={item.label} 
+                href={item.href}
                 className={`text-sm font-medium transition-colors hover:text-[var(--color-primary)] ${
                   isScrolled ? "text-[var(--color-steel)]" : "text-white/90"
                 }`}
               >
-                {item}
+                {item.label}
               </a>
             ))}
           </nav>
@@ -128,14 +240,19 @@ export default function LandingPage() {
         {/* Mobile Menu */}
         {isMobileMenuOpen && (
           <div className="lg:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t flex flex-col p-4">
-            {["Quem Somos", "Tecnologia", "Áreas de Atuação", "Clientes"].map((item) => (
+            {[
+              { label: "Quem Somos", href: "#quem-somos" },
+              { label: "Tecnologia", href: "#tecnologia" },
+              { label: "Áreas de Atuação", href: "#areas-de-atuacao" },
+              { label: "Clientes", href: "#clientes" }
+            ].map((item) => (
               <a 
-                key={item} 
-                href={`#${item.toLowerCase().replaceAll(" ", "-")}`}
+                key={item.label} 
+                href={item.href}
                 className="py-3 text-[var(--color-dark)] font-medium border-b border-gray-100"
                 onClick={() => setIsMobileMenuOpen(false)}
               >
-                {item}
+                {item.label}
               </a>
             ))}
             <Button className="mt-4 w-full">Entre em Contato</Button>
@@ -143,23 +260,16 @@ export default function LandingPage() {
         )}
       </header>
 
-      {/* 2. Destaque Inicial (Hero Section) */}
-      <section className="relative min-h-screen flex items-center pt-20 bg-[var(--color-dark)] overflow-hidden">
-        {/* Background Image with Ken Burns effect simulation via CSS scale */}
-        <div className="absolute inset-0 z-0">
-          <Image 
-            src="/hero_bg.png" 
-            alt="Dutos de Ar Condicionado Industriais"
-            fill
-            className="object-cover opacity-30 animate-[pulse_10s_ease-in-out_infinite]"
-            priority
-          />
-          <div className="absolute inset-0 bg-gradient-to-r from-[var(--color-dark)] via-[var(--color-dark)]/80 to-transparent"></div>
-        </div>
+      <main className="flex-grow flex flex-col">
 
-        <div className="container relative z-10 mx-auto px-4 md:px-8 max-w-7xl">
+      {/* 2. Destaque Inicial (Hero Section) */}
+      <section className="relative min-h-screen flex items-center pt-32 pb-16 md:pt-20 md:pb-0 bg-[var(--color-dark)] overflow-hidden">
+        {/* Background Dinâmico com Slider e Ken Burns */}
+        <HeroCarousel />
+
+        <div className="container relative z-20 mx-auto px-4 md:px-8 max-w-7xl">
           <motion.div 
-            className="max-w-3xl"
+            className="w-full lg:max-w-[55%]"
             initial="hidden"
             animate="visible"
             variants={staggerContainer}
@@ -172,7 +282,7 @@ export default function LandingPage() {
             </motion.div>
             <motion.h1 
               variants={fadeInUp}
-              className="text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-tight mb-6"
+              className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.15] mb-4 md:mb-6"
             >
               Soluções de alto desempenho em <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary)] to-orange-300">
@@ -181,11 +291,11 @@ export default function LandingPage() {
             </motion.h1>
             <motion.p 
               variants={fadeInUp}
-              className="text-lg md:text-xl text-gray-300 mb-10 max-w-2xl leading-relaxed"
+              className="text-base sm:text-lg md:text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed"
             >
               Equipe altamente treinada para execução de MPU, TDC e dutos em geral. Do corte automatizado à instalação no canteiro de obras, garantimos a qualidade do ar, controle de pressão e até 20% de economia no aço para hospitais, laboratórios e datacenters.
             </motion.p>
-            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-4">
+            <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 md:gap-4">
               <Button size="lg" className="shadow-[0_0_20px_rgba(232,93,4,0.4)]">
                 Falar com um Especialista
               </Button>
@@ -197,7 +307,47 @@ export default function LandingPage() {
         </div>
       </section>
 
-      {/* 3. Seção: Quem Somos */}
+      {/* 3. Seção: Nossas Soluções B2B */}
+      <Section id="solucoes" variant="light" className="bg-gray-50">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
+          <motion.div 
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={fadeInUp}
+            className="flex flex-col"
+          >
+            <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--color-dark)] mb-6 leading-tight">
+              Mais de 15 anos de excelência em <br className="hidden lg:block"/><span className="text-[var(--color-primary)]">infraestrutura térmica e climatização.</span>
+            </h2>
+            <div className="w-20 h-1.5 bg-[var(--color-primary)] mb-6"></div>
+            <p className="text-lg md:text-xl text-gray-600 mb-2 leading-relaxed font-medium">
+              Soluções completas de ponta a ponta para garantir o cronograma e o orçamento da sua construtora.
+            </p>
+            
+            <SolutionsAccordion />
+          </motion.div>
+
+          <motion.div
+            initial="hidden"
+            whileInView="visible"
+            viewport={{ once: true, margin: "-100px" }}
+            variants={staggerContainer}
+            className="relative w-full aspect-[4/5] lg:aspect-square rounded-2xl overflow-hidden shadow-2xl"
+          >
+            <Image 
+              src="./engenheiro_b2b.png" 
+              alt="Engenheiro in loco acompanhando projeto de climatização B2B"
+              fill
+              className="object-cover hover:scale-105 transition-transform duration-700"
+            />
+            {/* Overlay sutil para dar acabamento B2B premium */}
+            <div className="absolute inset-0 border border-black/10 rounded-2xl pointer-events-none"></div>
+          </motion.div>
+        </div>
+      </Section>
+
+      {/* 4. Seção: Quem Somos */}
       <Section id="quem-somos" variant="default">
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-20 items-center">
           <motion.div 
@@ -214,10 +364,10 @@ export default function LandingPage() {
             
             <ul className="space-y-4">
               {[
-                "Fabricação avançada de dutos e acessórios.",
-                "Montagem especializada de ar condicionado.",
-                "Sistemas completos de ventilação mecânica.",
-                "Projetos de exaustão sob medida para alta performance."
+                "Fabricação própria de dutos e com sistema de corte a laser.",
+                "Equipe de montagem e mecânica fixa.",
+                "Equipe de engenharia e projetos.",
+                "Projetos sob medida para sua necessidade."
               ].map((item) => (
                 <li key={item} className="flex items-start gap-3">
                   <CheckCircle2 className="w-6 h-6 text-[var(--color-primary)] flex-shrink-0 mt-0.5" />
@@ -261,7 +411,7 @@ export default function LandingPage() {
             variants={fadeInUp}
             className="text-3xl md:text-5xl font-bold mb-4"
           >
-            Tecnologia de Corte a Plasma
+            Tecnologia de Corte a Laser
           </motion.h2>
           <motion.p 
             initial="hidden"
@@ -284,7 +434,7 @@ export default function LandingPage() {
         >
           <Image 
             src="/tech_plasma.png" 
-            alt="Máquina de Corte a Plasma Automatizada"
+            alt="Máquina de Corte a Laser Automatizada"
             fill
             className="object-cover"
           />
@@ -343,12 +493,12 @@ export default function LandingPage() {
           variants={staggerContainer}
         >
           {[
-            { title: "Hospitais", icon: <Stethoscope className="w-5 h-5" />, desc: "Garantia da qualidade do ar, controle rígido de pressão, temperatura e umidade relativa.", images: ["/areas/hospitais.png", "/areas/hospitais.jpg"] },
-            { title: "Indústrias", icon: <Factory className="w-5 h-5" />, desc: "Atendimento técnico minucioso às necessidades específicas do processo produtivo.", images: ["/areas/industrias.png", "/areas/industrias.jpg"] },
-            { title: "Laboratórios", icon: <Activity className="w-5 h-5" />, desc: "Estruturação de salas limpas, ambientes controlados e prevenção de contaminação.", images: ["/areas/laboratorios.png", "/areas/laboratorios_2.png"] },
-            { title: "Hotéis", icon: <Building2 className="w-5 h-5" />, desc: "Soluções inteligentes ligadas ao conforto termoacústico e características do empreendimento.", images: ["/areas/hoteis.png", "/areas/hoteis.jpg"] },
-            { title: "Edifícios Corporativos", icon: <Briefcase className="w-5 h-5" />, desc: "Climatização eficiente para grandes lajes corporativas, priorizando o conforto e a produtividade.", images: ["/areas/edificios_corporativos.png", "/areas/edificios_corporativos_2.png"] },
-            { title: "Data Centers", icon: <Server className="w-5 h-5" />, desc: "Controle de temperatura de precisão para garantir a máxima disponibilidade e segurança dos servidores.", images: ["/areas/data_centers.png", "/areas/data_centers_2.png"] }
+            { title: "Hospitais", icon: <Stethoscope className="w-5 h-5" />, desc: "Garantia da qualidade do ar, controle rígido de pressão, temperatura e umidade relativa.", images: ["./areas/hospitais.png", "./areas/hospitais.jpg"] },
+            { title: "Indústrias", icon: <Factory className="w-5 h-5" />, desc: "Atendimento técnico minucioso às necessidades específicas do processo produtivo.", images: ["./areas/industrias.png", "./areas/industrias_2.png"] },
+            { title: "Laboratórios", icon: <Activity className="w-5 h-5" />, desc: "Estruturação de salas limpas, ambientes controlados e prevenção de contaminação.", images: ["./areas/laboratorios.png", "./areas/laboratorios_2.png"] },
+            { title: "Hotéis", icon: <Building2 className="w-5 h-5" />, desc: "Soluções inteligentes ligadas ao conforto termoacústico e características do empreendimento.", images: ["./areas/hoteis.png", "./areas/hoteis.jpg"] },
+            { title: "Edifícios Corporativos", icon: <Briefcase className="w-5 h-5" />, desc: "Climatização eficiente para grandes lajes corporativas, priorizando o conforto e a produtividade.", images: ["./areas/edificios_corporativos.png", "./areas/edificios_corporativos_2.png"] },
+            { title: "Data Centers", icon: <Server className="w-5 h-5" />, desc: "Controle de temperatura de precisão para garantir a máxima disponibilidade e segurança dos servidores.", images: ["./areas/data_centers.png", "./areas/data_centers_2.png"] }
           ].map((area, idx) => (
             <motion.div 
               key={area.title} 
@@ -427,6 +577,7 @@ export default function LandingPage() {
           </motion.div>
         </div>
       </Section>
+      </main>
 
       {/* 7. Rodapé (Footer) e Formulário de Contato */}
       <footer id="contato" className="bg-[var(--color-dark)] text-white relative">
@@ -483,7 +634,7 @@ export default function LandingPage() {
               </div>
               
               <p className="text-gray-400 text-lg mb-8 max-w-md">
-                Especialistas em fabricação e montagem de dutos e acessórios para ar condicionado, ventilação e exaustão mecânica.
+                Especialistas em projetos de HVAC
               </p>
               
               <div className="space-y-4">
@@ -496,14 +647,7 @@ export default function LandingPage() {
                     <div className="text-xl font-medium text-white">21 97167-3546</div>
                   </div>
                 </div>
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-white/10 flex items-center justify-center text-white">
-                    <ChevronRight className="w-5 h-5"/>
-                  </div>
-                  <a href="https://www.campelloguimaraes.com.br" target="_blank" rel="noopener noreferrer" className="text-lg hover:text-[var(--color-primary)] transition-colors">
-                    www.campelloguimaraes.com.br
-                  </a>
-                </div>
+
               </div>
             </motion.div>
           </div>
