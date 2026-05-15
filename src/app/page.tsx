@@ -5,7 +5,7 @@ import Image from "next/image";
 import { motion, Variants, AnimatePresence } from "framer-motion";
 import { 
   Menu, X, ChevronRight, Activity, 
-  Factory, Stethoscope, Building2, Zap, Cog, CheckCircle2, Server, Briefcase, Plus, Minus
+  Factory, Stethoscope, Building2, Zap, Cog, CheckCircle2, Server, Briefcase, Plus, Minus, Store
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/layout/Section";
@@ -284,16 +284,16 @@ export default function LandingPage() {
               variants={fadeInUp}
               className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.15] mb-4 md:mb-6"
             >
-              Soluções de alto desempenho em <br className="hidden md:block" />
+              Engenharia em <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary)] to-orange-300">
-                ar condicionado central para construtoras.
+                climatização de alta performance.
               </span>
             </motion.h1>
             <motion.p 
               variants={fadeInUp}
               className="text-base sm:text-lg md:text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed"
             >
-              Equipe altamente treinada para execução de MPU, TDC e dutos em geral. Do corte automatizado à instalação no canteiro de obras, garantimos a qualidade do ar, controle de pressão e até 20% de economia no aço para hospitais, laboratórios e datacenters.
+              Projetamos, fabricamos e instalamos sistemas HVAC. Fabricacao própria de MPU, TDC e demais dutos com tecnologia e mão de obra especializada. Nossa operação une automatizacao, controle de qualidade e execução eficiente para entregar desempenho, segurança e economia em grandes empreendimentos.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 md:gap-4">
               <Button size="lg" className="shadow-[0_0_20px_rgba(232,93,4,0.4)]">
@@ -498,7 +498,8 @@ export default function LandingPage() {
             { title: "Laboratórios", icon: <Activity className="w-5 h-5" />, desc: "Estruturação de salas limpas, ambientes controlados e prevenção de contaminação.", images: ["./areas/laboratorios.png", "./areas/laboratorios_2.png"] },
             { title: "Hotéis", icon: <Building2 className="w-5 h-5" />, desc: "Soluções inteligentes ligadas ao conforto termoacústico e características do empreendimento.", images: ["./areas/hoteis.png", "./areas/hoteis.jpg"] },
             { title: "Edifícios Corporativos", icon: <Briefcase className="w-5 h-5" />, desc: "Climatização eficiente para grandes lajes corporativas, priorizando o conforto e a produtividade.", images: ["./areas/edificios_corporativos.png", "./areas/edificios_corporativos_2.png"] },
-            { title: "Data Centers", icon: <Server className="w-5 h-5" />, desc: "Controle de temperatura de precisão para garantir a máxima disponibilidade e segurança dos servidores.", images: ["./areas/data_centers.png", "./areas/data_centers_2.png"] }
+            { title: "Data Centers", icon: <Server className="w-5 h-5" />, desc: "Controle de temperatura de precisão para garantir a máxima disponibilidade e segurança dos servidores.", images: ["./areas/data_centers.png", "./areas/data_centers_2.png"] },
+            { title: "Shopping Centers", icon: <Store className="w-5 h-5" />, desc: "Climatização ideal para grandes vãos, lojas e praças de alimentação, com foco no conforto e eficiência energética.", images: ["./areas/shopping_center_1.png", "./areas/shopping_center_2.png"] }
           ].map((area, idx) => (
             <motion.div 
               key={area.title} 
@@ -567,6 +568,7 @@ export default function LandingPage() {
                   { src: "/logos/Lafem Engenharia contorno.png", alt: "Lafem Engenharia" },
                   { src: "/logos/fcc.png", alt: "FCC" },
                   { src: "/logos/trini engenharia.png", alt: "Trini Engenharia" },
+                  { src: "/logos/supermecado mega box.png", alt: "Supermercado Mega Box" },
                 ].map((logo, idx) => (
                   <div key={`${i}-${idx}`} className="relative w-48 h-24 flex-shrink-0 flex items-center justify-center cursor-pointer hover:scale-105 transition-transform duration-300">
                     <img src={logo.src} alt={logo.alt} className="max-w-full max-h-full object-contain" />
