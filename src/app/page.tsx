@@ -243,6 +243,14 @@ export function WorksCarousel() {
       localizacao: "Catete - RJ",
       sistema: "Climatização Comercial",
       image: "/obras/Supermercado Zona Sul - Catete.jpeg"
+    },
+    {
+      title: "SUPERMERCADO MEGABOX",
+      obra: "Retrofit de CAG",
+      cliente: "Supermercado Megabox",
+      localizacao: "Olaria - RJ",
+      sistema: "Climatização Comercial",
+      image: "/obras/Retrofit de CAG, Supermercado Megabox - Olaria.jpeg"
     }
   ];
 
@@ -476,7 +484,7 @@ export default function LandingPage() {
               variants={fadeInUp}
               className="text-base sm:text-lg md:text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed"
             >
-              Projetamos, fabricamos e instalamos sistemas HVAC. Fabricacao própria de MPU, TDC e demais dutos com tecnologia e mão de obra especializada. Nossa operação une automatizacao, controle de qualidade e execução eficiente para entregar desempenho, segurança e economia em grandes empreendimentos.
+              Projetamos, fabricamos e instalamos sistemas HVAC. Fabricação própria de MPU, TDC e demais dutos com tecnologia e mão de obra especializada. Nossa operação une automatização, controle de qualidade e execução eficiente para entregar desempenho, segurança e economia em grandes empreendimentos.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 md:gap-4">
               <a href="https://wa.me/5521971673546" target="_blank" rel="noopener noreferrer">
@@ -559,7 +567,7 @@ export default function LandingPage() {
             
             <ul className="space-y-4">
               {[
-                "Fabricação própria de dutos e com sistema de corte a laser.",
+                "Fabricação própria de dutos com sistema de corte a laser.",
                 "Equipe de montagem e mecânica fixa.",
                 "Equipe de engenharia e projetos.",
                 "Projetos sob medida para sua necessidade."
@@ -933,29 +941,29 @@ export default function LandingPage() {
               whileInView="visible"
               viewport={{ once: true }}
               variants={fadeInUp}
-              className="flex flex-col justify-center"
+              className="flex flex-col justify-center items-center md:items-start text-center md:text-left"
             >
-              <div className="flex items-center gap-3 mb-6">
+              <div className="flex items-center justify-center md:justify-start gap-3 mb-6">
                 <div className="relative w-56 h-16">
                   <Image 
                     src="/logo_campello_guimaraes.png" 
                     alt="Campello Guimarães" 
                     fill 
-                    className="object-contain object-left brightness-0 invert" 
+                    className="object-contain object-center md:object-left brightness-0 invert" 
                   />
                 </div>
               </div>
               
-              <p className="text-gray-400 text-lg mb-8 max-w-md">
+              <p className="text-gray-400 text-lg mb-8 max-w-md mx-auto md:mx-0">
                 Especialistas em projetos de HVAC
               </p>
               
-              <div className="space-y-4">
-                <div className="flex items-center gap-3">
-                  <div className="w-10 h-10 rounded-full bg-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-primary)]">
+              <div className="space-y-4 w-full flex flex-col items-center md:items-start">
+                <div className="flex items-center justify-center md:justify-start gap-3">
+                  <div className="w-10 h-10 rounded-full bg-[var(--color-primary)]/20 flex items-center justify-center text-[var(--color-primary)] shrink-0">
                     <Zap className="w-5 h-5"/>
                   </div>
-                  <div>
+                  <div className="text-left">
                     <div className="text-sm text-gray-400">Atendimento Especializado</div>
                     <div className="text-xl font-medium text-white">21 97167-3546</div>
                   </div>
