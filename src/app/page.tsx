@@ -5,11 +5,10 @@ import Image from "next/image";
 import { motion, Variants, AnimatePresence, useInView, animate } from "framer-motion";
 import { 
   Menu, X, ChevronLeft, ChevronRight, Activity, 
-  Factory, Stethoscope, Building2, Zap, Cog, CheckCircle2, Server, Briefcase, Plus, Minus, Store
+  Factory, Stethoscope, Building2, Zap, CheckCircle2, Server, Briefcase, Plus, Minus, Store, ShoppingCart, Utensils
 } from "lucide-react";
 import { Button } from "@/components/ui/Button";
 import { Section } from "@/components/layout/Section";
-import { Card, CardHeader, CardTitle, CardContent } from "@/components/ui/Card";
 
 export function AnimatedCounter({ from = 0, to, duration = 2.5, prefix = "", suffix = "" }: Readonly<{ from?: number, to: number, duration?: number, prefix?: string, suffix?: string }>) {
   const ref = useRef<HTMLSpanElement>(null);
@@ -114,7 +113,7 @@ const accordionData = [
   },
   {
     title: "Instalação de Ar Condicionado Central e HVAC",
-    content: "Especialistas na montagem e instalação de sistemas de Água Gelada, Expansão Direta, MPU e TDC. Executamos projetos de grande escala para shoppings, indústrias e galpões logísticos com rigoroso controle de qualidade e cumprimento de prazos."
+    content: "Especialistas na montagem e instalação de sistemas de Água Gelada e Expansão Direta. Executamos projetos de grande escala para shoppings, indústrias e galpões logísticos com rigoroso controle de qualidade e cumprimento de prazos."
   },
   {
     title: "Climatização para Ambientes Controlados",
@@ -389,7 +388,6 @@ export default function LandingPage() {
           <nav className="hidden lg:flex items-center gap-8">
             {[
               { label: "Quem Somos", href: "#quem-somos" },
-              { label: "Tecnologia", href: "#tecnologia" },
               { label: "Áreas de Atuação", href: "#areas-de-atuacao" },
               { label: "Clientes", href: "#clientes" }
             ].map((item) => (
@@ -431,7 +429,6 @@ export default function LandingPage() {
           <div className="lg:hidden absolute top-full left-0 w-full bg-white shadow-xl border-t flex flex-col p-4">
             {[
               { label: "Quem Somos", href: "#quem-somos" },
-              { label: "Tecnologia", href: "#tecnologia" },
               { label: "Áreas de Atuação", href: "#areas-de-atuacao" },
               { label: "Clientes", href: "#clientes" }
             ].map((item) => (
@@ -475,16 +472,16 @@ export default function LandingPage() {
               variants={fadeInUp}
               className="text-3xl sm:text-4xl md:text-6xl lg:text-7xl font-bold text-white leading-[1.15] mb-4 md:mb-6"
             >
-              Engenharia em <br className="hidden md:block" />
+              Especialistas em <br className="hidden md:block" />
               <span className="text-transparent bg-clip-text bg-gradient-to-r from-[var(--color-primary)] to-orange-300">
-                climatização de alta performance.
+                sistemas de exaustão e climatização.
               </span>
             </motion.h1>
             <motion.p 
               variants={fadeInUp}
               className="text-base sm:text-lg md:text-xl text-gray-300 mb-8 max-w-2xl leading-relaxed"
             >
-              Projetamos, fabricamos e instalamos sistemas HVAC. Fabricação própria de MPU, TDC e demais dutos com tecnologia e mão de obra especializada. Nossa operação une automatização, controle de qualidade e execução eficiente para entregar desempenho, segurança e economia em grandes empreendimentos.
+              Desenvolvemos soluções completas de engenharia térmica e renovação de ar, do projeto à entrega técnica. Atendemos operações críticas e de grande porte em hospitais, indústrias, shoppings, hotéis, supermercados, restaurantes e escritórios corporativos, garantindo conformidade normativa, eficiência energética e alta confiabilidade.
             </motion.p>
             <motion.div variants={fadeInUp} className="flex flex-col sm:flex-row gap-3 md:gap-4">
               <a href="https://wa.me/5521971673546" target="_blank" rel="noopener noreferrer">
@@ -513,7 +510,7 @@ export default function LandingPage() {
             className="flex flex-col"
           >
             <h2 className="text-3xl md:text-4xl lg:text-5xl font-bold text-[var(--color-dark)] mb-6 leading-tight">
-              Mais de 15 anos de excelência em <br className="hidden lg:block"/><span className="text-[var(--color-primary)]">infraestrutura térmica e climatização.</span>
+              Mais de 15 anos de excelência em <br className="hidden lg:block"/><span className="text-[var(--color-primary)]">infraestrutura térmica.</span>
             </h2>
             <div className="w-20 h-1.5 bg-[var(--color-primary)] mb-6"></div>
             <p className="text-lg md:text-xl text-gray-600 mb-2 leading-relaxed font-medium">
@@ -604,83 +601,6 @@ export default function LandingPage() {
         </div>
       </Section>
 
-      {/* 4. Seção: Tecnologia de Corte (Destaque de Valor) */}
-      <Section id="tecnologia" variant="dark" className="relative">
-        <div className="text-center mb-16 relative z-10">
-          <motion.h2 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-3xl md:text-5xl font-bold mb-4"
-          >
-            Tecnologia de Corte a Laser
-          </motion.h2>
-          <motion.p 
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-            variants={fadeInUp}
-            className="text-gray-400 max-w-2xl mx-auto text-lg"
-          >
-            Automatização que revoluciona o processo construtivo da sua rede de dutos.
-          </motion.p>
-        </div>
-
-        {/* Media / Video Placeholder */}
-        <motion.div 
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={fadeInUp}
-          className="relative w-full max-w-5xl mx-auto aspect-video rounded-2xl overflow-hidden mb-20 shadow-2xl border border-white/10"
-        >
-          <Image 
-            src="/tech_plasma.png" 
-            alt="Máquina de Corte a Laser Automatizada"
-            fill
-            className="object-cover"
-          />
-          <div className="absolute inset-0 bg-[var(--color-primary)]/10 mix-blend-overlay"></div>
-        </motion.div>
-
-        <motion.div 
-          className="grid md:grid-cols-3 gap-8 relative z-10"
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true }}
-          variants={staggerContainer}
-        >
-          {[
-            { icon: <Zap className="w-8 h-8"/>, title: "Alta Produtividade", desc: "Aumento significativo da produtividade na obra com cortes rápidos e perfeitos." },
-            { icon: <Cog className="w-8 h-8"/>, title: "Aproveitamento Máximo", desc: "Software inteligente que garante o aproveitamento extremo da matéria-prima." },
-            { icon: <Activity className="w-8 h-8"/>, title: "Economia de até 20%", desc: "Redução drástica de custos na fabricação e montagem de toda a rede de dutos." }
-          ].map((card) => (
-            <motion.div key={card.title} variants={fadeInUp} className="group">
-              <Card className="bg-white/5 border-white/10 backdrop-blur-sm text-white h-full hover:bg-white/10 transition-all duration-300">
-                <CardHeader>
-                  <div className="w-16 h-16 rounded-xl bg-[var(--color-primary)]/20 flex items-center justify-center mb-4 text-[var(--color-primary)] group-hover:scale-110 transition-transform">
-                    {card.icon}
-                  </div>
-                  <CardTitle className="text-white text-xl">{card.title}</CardTitle>
-                </CardHeader>
-                <CardContent className="text-gray-400">
-                  <p>{card.desc}</p>
-                </CardContent>
-              </Card>
-            </motion.div>
-          ))}
-        </motion.div>
-        
-        <div className="mt-12 text-center relative z-10">
-          <a href="https://wa.me/5521971673546?text=Ol%C3%A1!%20Gostaria%20de%20fazer%20um%20or%C3%A7amento%20focado%20em%20economia%20de%20material%20para%20minha%20rede%20de%20dutos%20com%20corte%20a%20laser." target="_blank" rel="noopener noreferrer">
-            <Button size="lg" className="shadow-[0_0_20px_rgba(232,93,4,0.4)] w-full sm:w-auto">
-              Solicitar Orçamento com 20% de Economia
-            </Button>
-          </a>
-        </div>
-      </Section>
-
       {/* 5. Seção: Áreas de Atuação */}
       <Section id="areas-de-atuacao" variant="stripes">
         <div className="text-center mb-16">
@@ -710,7 +630,9 @@ export default function LandingPage() {
             { title: "Hotéis", icon: <Building2 className="w-5 h-5" />, desc: "Soluções inteligentes ligadas ao conforto termoacústico e características do empreendimento.", images: ["./areas/hoteis.png", "./areas/hoteis.jpg"] },
             { title: "Edifícios Corporativos", icon: <Briefcase className="w-5 h-5" />, desc: "Climatização eficiente para grandes lajes corporativas, priorizando o conforto e a produtividade.", images: ["./areas/edificios_corporativos.png", "./areas/edificios_corporativos_2.png"] },
             { title: "Data Centers", icon: <Server className="w-5 h-5" />, desc: "Controle de temperatura de precisão para garantir a máxima disponibilidade e segurança dos servidores.", images: ["./areas/data_centers.png", "./areas/data_centers_2.png"] },
-            { title: "Shopping Centers", icon: <Store className="w-5 h-5" />, desc: "Climatização ideal para grandes vãos, lojas e praças de alimentação, com foco no conforto e eficiência energética.", images: ["./areas/shopping_center_1.png", "./areas/shopping_center_2.png"] }
+            { title: "Shopping Centers", icon: <Store className="w-5 h-5" />, desc: "Climatização ideal para grandes vãos, lojas e praças de alimentação, com foco no conforto e eficiência energética.", images: ["./areas/shopping_center_1.png", "./areas/shopping_center_2.png"] },
+            { title: "Supermercados", icon: <ShoppingCart className="w-5 h-5" />, desc: "Sistemas de climatização e renovação de ar projetados para alto fluxo de clientes, conservação térmica e eficiência energética.", images: ["./areas/supermercados.jpg", "./areas/supermercados_2.jpg"] },
+            { title: "Exaustão de restaurantes", icon: <Utensils className="w-5 h-5" />, desc: "Projetos completos de exaustão, renovação de ar e coifas para cozinhas profissionais, garantindo controle de odores, segurança e conformidade normativa.", images: ["./areas/exaustao_restaurantes.jpg", "./areas/exaustao_restaurantes_2.jpg"] }
           ].map((area, idx) => (
             <motion.div 
               key={area.title} 
